@@ -1,0 +1,265 @@
+/* =====================
+   🌗 THEME VARIABLES
+===================== */
+:root {
+  --bg-gradient: linear-gradient(135deg, #f6e7ff, #e9fff5);
+  --card-bg: #ffffff;
+  --text-color: #222;
+  --input-bg: #ffffff;
+  --border-color: #ddd;
+}
+
+[data-theme="dark"] {
+  --bg-gradient: linear-gradient(135deg, #1f2933, #111827);
+  --card-bg: #1f2937;
+  --text-color: #f9fafb;
+  --input-bg: #374151;
+  --border-color: #4b5563;
+}
+
+/* =====================
+   🌍 GLOBAL RESET
+===================== */
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-gradient);
+  color: var(--text-color);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* =====================
+   📦 LAYOUT
+===================== */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: containerFade 0.6s ease;
+}
+
+@keyframes containerFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* =====================
+   🧾 CARD
+===================== */
+.auth-card {
+  background: var(--card-bg);
+  width: 100%;
+  max-width: 480px;
+  padding: 2.5rem 2.8rem;
+  border-radius: 18px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+@media (hover: hover) {
+  .auth-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* =====================
+   📝 HEADINGS
+===================== */
+h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* =====================
+   ✏️ INPUTS
+===================== */
+input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  outline: none;
+  background: var(--input-bg);
+  color: var(--text-color);
+  transition: all 0.25s ease;
+}
+
+input:focus {
+  transform: scale(1.02);
+  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.25);
+  border-color: #c4b5fd;
+}
+
+/* =====================
+   👁 PASSWORD FIELD
+===================== */
+.password-field {
+  position: relative;
+}
+
+.password-field span {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+/* =====================
+   🔘 BUTTONS
+===================== */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #d9c9ff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+  background: #c7b3ff;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* =====================
+   🔗 LINKS & ERRORS
+===================== */
+.link-text {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.link-text a {
+  color: #9b7cff;
+  text-decoration: none;
+}
+
+.error {
+  color: #ff6b6b;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+/* =====================
+   🎬 PAGE ANIMATIONS
+===================== */
+.fade-in {
+  animation: fadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide-up {
+  animation: slideUp 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================
+   🎉 WELCOME PAGE
+===================== */
+.welcome-card {
+  text-align: center;
+}
+
+.welcome-title {
+  font-family: "Playfair Display", serif;
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+/* 🌈 Gradient Text */
+.gradient-text {
+  background: linear-gradient(90deg, #a855f7, #ec4899, #f97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ✍️ Typewriter Animation */
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid rgba(0, 0, 0, 0.3);
+  padding-right: 6px;
+  animation: typing 2.8s steps(30, end) forwards,
+             blink 0.7s infinite;
+}
+
+@keyframes typing {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: 100%;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+.welcome-text {
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 1.8rem;
+}
+
+/* 🚪 Logout Button */
+.logout-btn {
+  background: linear-gradient(135deg, #fda4af, #fbcfe8);
+  color: #333;
+  font-weight: 500;
+}
+
+.logout-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* 📱 MOBILE */
+@media (max-width: 480px) {
+  .welcome-title {
+    font-size: 1.8rem;
+  }
+}
